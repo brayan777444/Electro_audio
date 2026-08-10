@@ -149,7 +149,7 @@
 </div>
 
 <!-- ENLACE A TU SCRIPT EXTERNO INDEPENDIENTE -->
-    <script src="{{ asset('js/main.js') }}"></script>
+  <script src="{{ secure_asset('js/main.js') }}"></script>
 
 </body>
 </html>
