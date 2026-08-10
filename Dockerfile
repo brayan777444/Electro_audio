@@ -19,5 +19,10 @@ RUN sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available
 
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
+# Crear el enlace simbólico del storage para las imágenes
+RUN php artisan storage:link
+
 EXPOSE 80
-CMD ["apache2-foreground"]
+
+# Ejecutar migraciones automáticamente antes de encender el servidor Apache
+CMD ["sh", "-c", "php artisan migrate --force && apache2-foreground"]
