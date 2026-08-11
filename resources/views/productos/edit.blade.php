@@ -9,62 +9,7 @@
 <body style="background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
 <!-- NAVEGADOR PRINCIPAL -->
-<nav class="navbar">
-    <a href="{{ route('dashboard') }}" class="brand">ElectroAudio</a>
-
-    <ul class="nav-links">
-        <!-- 1. BASE / CLIENTES (Visible para todos) -->
-        <li><a href="{{ route('dashboard') }}">Inicio</a></li>
-
-        <li class="dropdown">
-            <a href="#">Productos ▾</a>
-            <ul class="dropdown-menu">
-                <li><a href="{{ route('productos.parlantes') }}">Parlantes</a></li>
-                <li><a href="{{ route('productos.pedales') }}">Pedales</a></li>
-                <li><a href="{{ route('productos.guitarras') }}">Instrumentos de Guitarra</a></li>
-                <li><a href="{{ route('productos.teclados') }}">Instrumentos de Teclado</a></li>
-                <li><a href="{{ route('productos.bajos') }}">Instrumentos de Bajo</a></li>
-                <li><a href="{{ route('productos.electricas') }}">Instrumentos de Guitarra Eléctrica</a></li>
-                <li><a href="{{ route('productos.microfonos') }}">Micrófonos</a></li>
-                <li><a href="{{ route('productos.interfaces') }}">Interfaces de Audio</a></li>
-                <li><a href="{{ route('productos.accesorios') }}">Accesorios</a></li>
-            </ul>
-        </li>
-
-        <li><a href="#">Servicios</a></li>
-        <li><a href="#">🛒 Agregar Carrito</a></li>
-
-        <!-- 2. MÓDULO VENDEDOR Y ADMIN (idRol = 2 o 1) -->
-        @auth
-            @if (in_array(Auth::user()->idRol, [1, 2]))
-                <li><a href="{{ route('ventas.historial') }}">Historial de Ventas</a></li>
-            @endif
-        @endauth
-
-        <!-- 3. MÓDULO EXCLUSIVO ADMIN (idRol = 1) -->
-        @auth
-            @if (Auth::user()->idRol === 1)
-                <li><a href="{{ route('inventario.index') }}">Inventario</a></li>
-                <li><a href="{{ route('proveedores.index') }}">Proveedores</a></li>
-            @endif
-        @endauth
-
-        <!-- 4. AUTENTICACIÓN Y ESTADO DE SESIÓN -->
-        @guest
-            <li><a href="{{ route('login') }}">Iniciar Sesión</a></li>
-        @endguest
-
-        @auth
-            <li class="user-info">
-                <span>Hola, <strong>{{ Auth::user()->nombre }}</strong></span>
-                <form method="POST" action="{{ route('logout') }}" style="display:inline;">
-                    @csrf
-                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
-                </form>
-            </li>
-        @endauth
-    </ul>
-</nav>
+@include('navbar')
 
 <div class="container" style="max-width: 650px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
     <h2 style="margin-bottom: 20px; color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">✏️ Editar Producto</h2>
